@@ -1,1 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Deportivo - Bento Grid</title>
+    <style>
+        /* --- 1. CONFIGURACIÓN VISUAL (VARIABLES) --- */
+        :root {
+            --bg-color: #0f0f11;       /* Fondo casi negro */
+            --card-bg: #18181b;        /* Fondo de tarjetas */
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --accent-green: #ccff00;   /* Verde Neón para ganancias */
+            --accent-red: #ff4b4b;     /* Rojo para pérdidas */
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- 2. LAYOUT BENTO GRID --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 Columnas */
+            grid-template-rows: auto auto auto;    /* Filas automáticas */
+            gap: 1.25rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Estilos generales de las tarjetas */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 24px; /* Bordes muy redondeados (Estilo moderno) */
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .card-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- 3. MÓDULOS ESPECÍFICOS --- */
+
+        /* A. BANCA FINAL (HERO) - Ocupa 2x2 espacios */
+        .area-final {
+            grid-column: span 2;
+            grid-row: span 2;
+            background: linear-gradient(145deg, #18181b 0%, #1e1e24 100%);
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .final-amount {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -2px;
+            margin-top: 1rem;
+        }
+
+        .trend-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            background: rgba(204, 255, 0, 0.1);
+            color: var(--accent-green);
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* B. ROI & BANCA INICIAL */
+        .area-roi, .area-initial {
+            grid-column: span 1;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .roi-positive { color: var(--accent-green); }
+        
+        /* C. GANANCIA/PÉRDIDA (GRÁFICO VISUAL SIMPLE) */
+        .area-chart {
+            grid-column: span 1;
+            grid-row: span 2;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Simulación visual de gráfico con CSS puro */
+        .chart-visual {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 100%;
+            margin-top: 1rem;
+            opacity: 0.7;
+        }
+        .bar { width: 100%; border-radius: 4px 4px 0 0; }
+        .bar.win { background: var(--accent-green); }
+        .bar.loss { background: var(--accent-red); }
+
+        /* D. REGISTRO (TABLA) - Ancho completo abajo */
+        .area-registry {
+            grid-column: span 4;
+            min-height: 200px;
+        }
+
+        /* Estilos de Tabla Minimalista */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        th { text-align: left; color: var(--text-secondary); font-weight: 400; padding-bottom: 1rem; }
+        td { padding: 1rem 0; border-top: 1px solid rgba(255,255,255,0.05); }
+        
+        .status-dot {
+            height: 8px; width: 8px; border-radius: 50%; display: inline-block; margin-right: 8px;
+        }
+        .bg-green { background-color: var(--accent-green); }
+        .bg-red { background-color: var(--accent-red); }
+
+        /* --- RESPONSIVE (MÓVIL) --- */
+        @media (max-width: 768px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .area-final, .area-registry, .area-chart, .area-roi, .area-initial { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-grid">
+        
+        <div class="card area-final">
+            <div>
+                <div class="card-label">Banca Actual</div>
+                <div class="final-amount">$<span id="final-bankroll">0.00</span></div>
+                <div class="trend-badge">▲ +12.5% vs Inicial</div>
+            </div>
+        </div>
+
+        <div class="card area-roi">
+            <div class="card-label">ROI (Retorno)</div>
+            <div class="stat-value roi-positive" id="roi-value">12.5%</div>
+        </div>
+
+        <div class="card area-initial">
+            <div class="card-label">Capital Inicial</div>
+            <div class="stat-value">$<span id="initial-bankroll">1000</span></div>
+        </div>
+
+        <div class="card area-chart">
+            <div class="card-label">Rendimiento (7d)</div>
+            <div class="stat-value">+$125</div>
+            <div class="chart-visual">
+                <div class="bar win" style="height: 40%"></div>
+                <div class="bar loss" style="height: 20%"></div>
+                <div class="bar win" style="height: 60%"></div>
+                <div class="bar win" style="height: 30%"></div>
+                <div class="bar loss" style="height: 10%"></div>
+            </div>
+        </div>
+
+        <div class="card area-registry">
+            <div class="card-label">Historial Reciente</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Evento</th>
+                        <th>Selección</th>
+                        <th>Stake (Inversión)</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+                <tbody id="bets-table">
+                    </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        // DATOS DE EJEMPLO (Esto normalmente vendría de una base de datos)
+        const bancaInicial = 1000;
+        
+        const apuestas = [
+            { evento: "Real Madrid vs Barça", pick: "Madrid Gana", stake: 50, ganancia: 40, esWin: true },
+            { evento: "Lakers vs Bulls", pick: "Over 210 pts", stake: 30, ganancia: -30, esWin: false },
+            { evento: "Nadal vs Federer", pick: "Nadal Sets", stake: 100, ganancia: 85, esWin: true },
+            { evento: "F1 GP Mónaco", pick: "Verstappen Pole", stake: 20, ganancia: 30, esWin: true },
+        ];
+
+        // 1. Cargar Banca Inicial
+        document.getElementById('initial-bankroll').innerText = bancaInicial;
+
+        // 2. Calcular Ganancias/Pérdidas y Banca Final
+        let gananciaTotal = 0;
+        const tableBody = document.getElementById('bets-table');
+
+        apuestas.forEach(apuesta => {
+            gananciaTotal += apuesta.ganancia;
+
+            // Renderizar fila en la tabla
+            const row = `
+                <tr>
+                    <td>${apuesta.evento}</td>
+                    <td style="color: #fff">${apuesta.pick}</td>
+                    <td>$${apuesta.stake}</td>
+                    <td style="color: ${apuesta.esWin ? 'var(--accent-green)' : 'var(--accent-red)'}">
+                        <span class="status-dot ${apuesta.esWin ? 'bg-green' : 'bg-red'}"></span>
+                        ${apuesta.esWin ? '+' : ''}$${apuesta.ganancia}
+                    </td>
+                </tr>
+            `;
+            tableBody.innerHTML += row;
+        });
+
+        // 3. Actualizar el DOM (Banca Final Automática)
+        const bancaFinal = bancaInicial + gananciaTotal;
+        document.getElementById('final-bankroll').innerText = bancaFinal.toFixed(2);
+
+        // 4. Calcular ROI Automático ((Ganancia / Inversión Total) * 100)
+        // Nota: Simplificado para el ejemplo usando banca inicial
+        const roi = ((bancaFinal - bancaInicial) / bancaInicial) * 100;
+        document.getElementById('roi-value').innerText = roi.toFixed(1) + '%';
+    </script>
+</body>
+</html>
