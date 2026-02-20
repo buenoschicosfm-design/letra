@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estadísticas y Análisis Deportivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#CC0000;--dark-red:#990000;--white:#FFFFFF;--light:#F7F8FA;--gray:#EFEFEF;--dark:#1A1A1A;--mid:#666666;--text:#222222;--green:#27AE60;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--white);color:var(--text);}
+a{text-decoration:none;}
+
+.countdown-bar{background:var(--dark);color:white;text-align:center;padding:12px 20px;font-size:.9rem;font-weight:600;letter-spacing:.5px;}
+.countdown-bar span{color:#FFD700;font-size:1rem;}
+.timer{display:inline-flex;gap:8px;margin-left:12px;vertical-align:middle;}
+.timer-block{background:var(--red);color:white;padding:4px 10px;border-radius:4px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.1rem;min-width:42px;text-align:center;}
+.timer-sep{font-size:1.2rem;line-height:1.8;color:#FFD700;}
+
+.hero{background:linear-gradient(135deg,#f7f8fa 0%,#ffffff 100%);padding:60px 20px 50px;border-bottom:3px solid var(--red);}
+.hero-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.hero-badge{display:inline-block;background:rgba(204,0,0,.1);border:1px solid rgba(204,0,0,.3);color:var(--red);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 14px;border-radius:2px;margin-bottom:20px;}
+.hero h1{font-family:'Montserrat',sans-serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:900;line-height:1.1;color:var(--red);margin-bottom:16px;text-transform:uppercase;}
+.hero-sub{font-size:1.05rem;color:var(--mid);line-height:1.7;margin-bottom:28px;font-weight:300;}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:white;font-family:'Montserrat',sans-serif;font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:1px;padding:16px 36px;border-radius:4px;transition:all .3s;box-shadow:0 6px 24px rgba(204,0,0,.3);}
+.btn-hero:hover{background:var(--dark-red);transform:translateY(-2px);}
+.trust-pills{display:flex;gap:20px;margin-top:18px;flex-wrap:wrap;}
+.trust-pill{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--mid);font-weight:600;}
+
+.mockup-wrap{position:relative;width:320px;margin:0 auto;}
+.mockup-book{width:200px;background:linear-gradient(135deg,#CC0000,#660000);border-radius:4px 12px 12px 4px;padding:24px 20px;box-shadow:8px 12px 40px rgba(0,0,0,.25);position:relative;z-index:2;}
+.mockup-book-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:.85rem;color:white;text-transform:uppercase;line-height:1.3;margin-bottom:12px;}
+.mockup-book-sub{font-size:.65rem;color:rgba(255,255,255,.7);line-height:1.5;margin-bottom:16px;}
+.mockup-chart{background:rgba(255,255,255,.1);border-radius:4px;padding:10px;display:flex;align-items:flex-end;gap:5px;height:50px;}
+.bar{background:rgba(255,255,255,.6);border-radius:2px;flex:1;}
+.mockup-tablet{width:160px;background:white;border-radius:12px;padding:12px;box-shadow:4px 8px 30px rgba(0,0,0,.15);position:absolute;right:0;top:30px;z-index:1;border:2px solid #eee;}
+.mockup-tablet-screen{background:linear-gradient(135deg,#f0f0f0,#e0e0e0);border-radius:6px;height:110px;display:flex;flex-direction:column;padding:8px;gap:4px;}
+.mock-line{background:#ccc;border-radius:2px;height:6px;}
+.mock-line.red{background:var(--red);width:60%;}
+.mock-line.short{width:40%;}
+
+.stats-bar{background:var(--dark);padding:28px 20px;}
+.stats-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;}
+.stat-num{font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:900;color:var(--red);line-height:1;}
+.stat-label{font-size:.8rem;color:rgba(255,255,255,.6);letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+
+section{padding:70px 20px;}
+.container{max-width:900px;margin:0 auto;}
+.section-label{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.section-title{font-family:'Montserrat',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:16px;color:var(--dark);}
+.section-body{font-size:1rem;color:var(--mid);line-height:1.8;font-weight:300;}
+
+.problem{background:var(--light);}
+.problem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;}
+.problem-card{background:white;border-radius:8px;padding:24px 18px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06);border-top:3px solid var(--red);transition:transform .3s;}
+.problem-card:hover{transform:translateY(-4px);}
+.problem-icon{font-size:2rem;margin-bottom:12px;}
+.problem-card h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:8px;color:var(--dark);}
+.problem-card p{font-size:.82rem;color:var(--mid);line-height:1.6;}
+
+.solution{background:white;}
+.modules-list{margin-top:40px;display:flex;flex-direction:column;gap:3px;}
+.module-item{display:flex;align-items:flex-start;gap:20px;padding:20px 24px;background:var(--light);border-radius:6px;border-left:4px solid var(--red);transition:all .3s;}
+.module-item:hover{background:#fff5f5;}
+.module-num{font-family:'Montserrat',sans-serif;font-size:1.6rem;font-weight:900;color:rgba(204,0,0,.2);min-width:36px;line-height:1;}
+.module-content strong{display:block;font-weight:700;font-size:.95rem;color:var(--dark);margin-bottom:4px;}
+.module-content p{font-size:.85rem;color:var(--mid);line-height:1.6;}
+.module-check{margin-left:auto;color:var(--green);font-size:1.2rem;flex-shrink:0;}
+
+.forwho{background:var(--light);}
+.forwho-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;}
+.forwho-card{background:white;border-radius:8px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.forwho-card.yes{border-top:3px solid var(--green);}
+.forwho-card.no{border-top:3px solid #ccc;}
+.forwho-card h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--gray);}
+.forwho-card.yes h3{color:var(--green);}
+.forwho-card.no h3{color:var(--mid);}
+.forwho-item{display:flex;gap:12px;margin-bottom:14px;}
+.fi-yes{color:var(--green);font-size:1rem;margin-top:2px;flex-shrink:0;}
+.fi-no{color:#ccc;font-size:1rem;margin-top:2px;flex-shrink:0;}
+.forwho-item p{font-size:.88rem;color:var(--mid);line-height:1.6;}
+
+.testimonials{background:white;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;}
+.testi-card{background:var(--light);border-radius:8px;padding:24px;position:relative;border:1px solid var(--gray);}
+.testi-stars{color:#F1C40F;font-size:.9rem;margin-bottom:12px;}
+.testi-text{font-size:.88rem;color:var(--mid);line-height:1.7;margin-bottom:16px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.85rem;font-family:'Montserrat',sans-serif;flex-shrink:0;}
+.testi-name{font-weight:700;font-size:.85rem;color:var(--dark);}
+.testi-location{font-size:.75rem;color:var(--mid);}
+.testi-quote{position:absolute;top:16px;right:20px;font-size:3rem;color:rgba(204,0,0,.08);font-family:Georgia,serif;line-height:1;}
+
+.guarantee-section{background:var(--light);}
+.guarantee-box{background:white;border-radius:12px;padding:40px;display:flex;align-items:center;gap:40px;box-shadow:0 4px 24px rgba(0,0,0,.08);border:2px solid var(--gray);margin-top:40px;}
+.guarantee-seal{flex-shrink:0;width:120px;height:120px;background:linear-gradient(135deg,#27AE60,#1e8449);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center;box-shadow:0 6px 20px rgba(39,174,96,.3);border:4px solid white;outline:3px solid #27AE60;}
+.seal-icon{font-size:2rem;}
+.seal-days{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.8rem;line-height:1;}
+.seal-text{font-size:.55rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;opacity:.9;}
+.guarantee-content h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.3rem;color:var(--dark);margin-bottom:10px;}
+.guarantee-content p{font-size:.95rem;color:var(--mid);line-height:1.7;}
+
+.cta-section{background:linear-gradient(135deg,#CC0000 0%,#990000 100%);padding:70px 20px;text-align:center;}
+.cta-section .section-label{color:rgba(255,255,255,.7);}
+.cta-section .section-title{color:white;}
+
+.price-box{background:white;border-radius:12px;padding:40px;max-width:480px;margin:40px auto 0;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+.price-original{font-size:1rem;color:var(--mid);text-decoration:line-through;margin-bottom:4px;}
+.price-main{font-family:'Montserrat',sans-serif;font-size:4rem;font-weight:900;color:var(--red);line-height:1;margin-bottom:4px;}
+.price-main sup{font-size:2rem;vertical-align:super;}
+.price-note{font-size:.82rem;color:var(--mid);margin-bottom:24px;letter-spacing:1px;text-transform:uppercase;}
+
+.price-countdown{background:var(--dark);border-radius:8px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;}
+.price-countdown p{color:rgba(255,255,255,.7);font-size:.82rem;font-weight:600;}
+.price-timer{display:flex;gap:6px;align-items:center;}
+.ptb{background:var(--red);color:white;padding:6px 10px;border-radius:4px;font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.2rem;min-width:44px;text-align:center;}
+.ptl{font-size:.6rem;color:rgba(255,255,255,.5);text-align:center;margin-top:2px;}
+.pts{color:#FFD700;font-weight:700;font-size:1.1rem;}
+
+.btn-cta{display:block;width:100%;background:var(--red);color:white;font-family:'Montserrat',sans-serif;font-weight:900;font-size:1rem;text-transform:uppercase;letter-spacing:1px;padding:18px;border-radius:6px;text-align:center;transition:all .3s;margin-bottom:16px;box-shadow:0 6px 20px rgba(204,0,0,.3);}
+.btn-cta:hover{background:var(--dark-red);transform:translateY(-2px);}
+
+.buyers-note{font-size:.8rem;color:var(--mid);margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.buyers-dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.payment-icons{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--gray);}
+.payment-label{font-size:.75rem;color:var(--mid);width:100%;text-align:center;margin-bottom:6px;}
+.pay-badge{border-radius:4px;padding:5px 10px;font-size:.75rem;font-weight:700;display:flex;align-items:center;gap:4px;border:1px solid transparent;}
+.pay-badge.hotmart{background:#F04E23;color:white;}
+.pay-badge.visa{background:#1A1F71;color:white;}
+.pay-badge.mc{background:#EB001B;color:white;}
+.pay-badge.pp{background:#003087;color:white;}
+.pay-badge.amex{background:#007BC1;color:white;}
+
+.faq{background:var(--light);}
+.faq-list{margin-top:40px;display:flex;flex-direction:column;gap:3px;}
+.faq-item{background:white;border-radius:6px;overflow:hidden;border:1px solid var(--gray);}
+.faq-q{padding:20px 24px;font-weight:700;font-size:.95rem;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s;}
+.faq-q:hover{background:#fff5f5;}
+.faq-toggle{width:24px;height:24px;background:var(--red);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-toggle{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-a p{padding:0 24px 20px;font-size:.9rem;color:var(--mid);line-height:1.7;}
+
+footer{background:var(--dark);padding:40px 20px;text-align:center;}
+footer p{font-size:.78rem;color:rgba(255,255,255,.3);line-height:1.8;max-width:620px;margin:0 auto;}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-mockup{display:none;}
+  .problem-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-grid,.forwho-grid{grid-template-columns:1fr;}
+  .stats-inner{grid-template-columns:1fr;gap:24px;}
+  .guarantee-box{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- COUNTDOWN BAR -->
+<div class="countdown-bar">
+  <span>⚡ OFERTA DE LANZAMIENTO</span> — Esta oferta expira en:
+  <div class="timer">
+    <div class="timer-block" id="bar-h">00</div>
+    <span class="timer-sep">:</span>
+    <div class="timer-block" id="bar-m">00</div>
+    <span class="timer-sep">:</span>
+    <div class="timer-block" id="bar-s">00</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Guía Digital · Edición 2025</div>
+      <h1>Domina el Análisis Deportivo Profesional</h1>
+      <p class="hero-sub">La guía completa para entender cada mercado, cada término y cada estadística del análisis deportivo. Desde los conceptos básicos hasta el Hándicap Asiático.</p>
+      <a href="#comprar" class="btn-hero">Obtener la Guía Ahora →</a>
+      <div class="trust-pills">
+        <div class="trust-pill"><span>🔒</span> Pago 100% Seguro</div>
+        <div class="trust-pill"><span>🛡</span> 7 Días de Garantía</div>
+        <div class="trust-pill"><span>⚡</span> Acceso Inmediato</div>
+      </div>
+    </div>
+    <div class="hero-mockup">
+      <div class="mockup-wrap">
+        <div class="mockup-book">
+          <div class="mockup-book-title">Guía de Estadísticas y Análisis Deportivo</div>
+          <div class="mockup-book-sub">Domina el Análisis Deportivo Profesional · Edición 2025</div>
+          <div class="mockup-chart">
+            <div class="bar" style="height:60%"></div>
+            <div class="bar" style="height:85%"></div>
+            <div class="bar" style="height:40%"></div>
+            <div class="bar" style="height:100%"></div>
+            <div class="bar" style="height:70%"></div>
+            <div class="bar" style="height:55%"></div>
+          </div>
+        </div>
+        <div class="mockup-tablet">
+          <div class="mockup-tablet-screen">
+            <div class="mock-line red"></div>
+            <div class="mock-line"></div>
+            <div class="mock-line short"></div>
+            <div class="mock-line"></div>
+            <div class="mock-line red" style="width:80%"></div>
+            <div class="mock-line short"></div>
+            <div class="mock-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="reveal"><div class="stat-num">7</div><div class="stat-label">Módulos Completos</div></div>
+    <div class="reveal"><div class="stat-num">40+</div><div class="stat-label">Mercados Explicados</div></div>
+    <div class="reveal"><div class="stat-num">100%</div><div class="stat-label">Acceso Inmediato</div></div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <div class="section-label reveal">El Problema</div>
+    <h2 class="section-title reveal">¿Ves los mercados pero no los entiendes?</h2>
+    <p class="section-body reveal">Abres una plataforma de análisis deportivo y ves términos como "Hándicap Asiático -0.75", "Carrera a 5 tiros de esquina" o "Empate No Acción". Sin el conocimiento correcto, tomar decisiones informadas es prácticamente imposible.</p>
+    <div class="problem-grid">
+      <div class="problem-card reveal"><div class="problem-icon">❓</div><h3>Vocabulario Confuso</h3><p>Docenas de mercados con nombres técnicos que nadie explicó con claridad.</p></div>
+      <div class="problem-card reveal"><div class="problem-icon">📊</div><h3>Análisis sin Contexto</h3><p>Sin entender cada línea y cada mercado, tu análisis no tiene base sólida.</p></div>
+      <div class="problem-card reveal"><div class="problem-icon">📋</div><h3>Información Dispersa</h3><p>Buscas en foros y videos, pero la información está incompleta o en otro idioma.</p></div>
+      <div class="problem-card reveal"><div class="problem-icon">⏰</div><h3>Tiempo Perdido</h3><p>Horas intentando entender conceptos que con la guía correcta se aprenden en minutos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="container">
+    <div class="section-label reveal">La Solución</div>
+    <h2 class="section-title reveal">Todo lo que necesitas saber,<br>organizado en un solo lugar.</h2>
+    <p class="section-body reveal">La <strong>Guía de Estadísticas y Análisis Deportivo</strong> cubre de forma clara y completa todos los mercados que encontrarás en cualquier plataforma. Con ejemplos prácticos y explicaciones directas.</p>
+    <div class="modules-list">
+      <div class="module-item reveal"><div class="module-num">01</div><div class="module-content"><strong>Mercados Básicos</strong><p>1X2, Doble Oportunidad y Empate No Acción explicados con precisión.</p></div><div class="module-check">✓</div></div>
+      <div class="module-item reveal"><div class="module-num">02</div><div class="module-content"><strong>Mercados de Goles</strong><p>Over/Under, Ambos Equipos Marcan, Multigoles, Par/Impar y más.</p></div><div class="module-check">✓</div></div>
+      <div class="module-item reveal"><div class="module-num">03</div><div class="module-content"><strong>Marcadores</strong><p>Marcador Exacto, Margen de Victoria, Primera Mitad / Final y combinaciones.</p></div><div class="module-check">✓</div></div>
+      <div class="module-item reveal"><div class="module-num">04</div><div class="module-content"><strong>Mercados Combinados</strong><p>Doble Oportunidad en distintos períodos y cómo interpretarlos correctamente.</p></div><div class="module-check">✓</div></div>
+      <div class="module-item reveal"><div class="module-num">05</div><div class="module-content"><strong>Hándicap Asiático Completo</strong><p>Todas las líneas explicadas: favorito y underdog con ejemplos en cada escenario.</p></div><div class="module-check">✓</div></div>
+      <div class="module-item reveal"><div class="module-num">06</div><div class="module-content"><strong>Tiros de Esquina</strong><p>Total de corners, Par/Impar, Escala y Carreras a 3, 5, 7, 9 y 11.</p></div><div class="module-check">✓</div></div>
+      <div class="module-item reveal"><div class="module-num">07</div><div class="module-content"><strong>Mercados Especiales</strong><p>Disparos a puerta, Para Marcará, Sin Apuesta por equipo y más.</p></div><div class="module-check">✓</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="background:#111111;padding:70px 20px;">
+  <div class="container">
+    <div class="section-label reveal" style="color:#ff6666;">Vista Previa</div>
+    <h2 class="section-title reveal" style="color:white;">El mundo del análisis deportivo<br><span style="color:var(--red);">explicado con claridad.</span></h2>
+    <p class="section-body reveal" style="color:rgba(255,255,255,0.5);margin-bottom:40px;">Estos son los tipos de estadísticas, mercados y herramientas que aprenderás a leer e interpretar con la guía.</p>
+    <div style="position:relative;overflow:hidden;border-radius:12px;" class="reveal">
+      <div id="gallery-track" style="display:flex;transition:transform 0.5s ease;gap:16px;">
+
+        <!-- Card 1: Hándicap Asiático -->
+        <div style="min-width:calc(33.33% - 11px);background:#1C1C1C;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);flex-shrink:0;">
+          <div style="background:linear-gradient(135deg,#1a1a2e,#16213e);height:180px;display:flex;align-items:center;justify-content:center;padding:20px;">
+            <div style="width:100%;background:rgba(255,255,255,0.05);border-radius:8px;padding:16px;">
+              <div style="color:#ff6666;font-size:.7rem;font-weight:700;letter-spacing:2px;font-family:'Montserrat',sans-serif;margin-bottom:10px;">HÁNDICAP ASIÁTICO · Tigres vs Osos</div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(204,0,0,0.1);padding:6px 10px;border-radius:4px;border-left:2px solid #CC0000;"><span style="color:white;font-size:.8rem;">Tigres -0.5</span><span style="color:#ff6666;font-weight:700;">-180</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:4px;"><span style="color:rgba(255,255,255,0.5);font-size:.8rem;">Tigres -1.0</span><span style="color:rgba(255,255,255,0.5);">-105</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:4px;"><span style="color:rgba(255,255,255,0.5);font-size:.8rem;">Tigres -1.5</span><span style="color:#5cb85c;font-weight:700;">+155</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px;"><div style="color:white;font-weight:700;font-size:.9rem;margin-bottom:4px;font-family:'Montserrat',sans-serif;">Líneas de Hándicap Asiático</div><div style="color:rgba(255,255,255,0.4);font-size:.8rem;">Aprende a leer cada línea y qué resultado necesitas en cada escenario.</div></div>
+        </div>
+
+        <!-- Card 2: Goles -->
+        <div style="min-width:calc(33.33% - 11px);background:#1C1C1C;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);flex-shrink:0;">
+          <div style="background:linear-gradient(135deg,#0d1b0d,#1a2e1a);height:180px;display:flex;align-items:center;justify-content:center;padding:20px;">
+            <div style="width:100%;">
+              <div style="color:#5cb85c;font-size:.7rem;font-weight:700;letter-spacing:2px;margin-bottom:12px;font-family:'Montserrat',sans-serif;">MERCADOS DE GOLES</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div style="background:rgba(92,184,92,0.1);border:1px solid rgba(92,184,92,0.2);border-radius:6px;padding:10px;text-align:center;"><div style="color:#5cb85c;font-weight:700;font-size:1rem;">Over 2.5</div><div style="color:rgba(255,255,255,0.4);font-size:.7rem;margin-top:2px;">+3 goles</div></div>
+                <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:10px;text-align:center;"><div style="color:white;font-weight:700;font-size:1rem;">Under 2.5</div><div style="color:rgba(255,255,255,0.4);font-size:.7rem;margin-top:2px;">0-2 goles</div></div>
+                <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:10px;text-align:center;"><div style="color:white;font-weight:700;font-size:1rem;">BTTS Sí</div><div style="color:rgba(255,255,255,0.4);font-size:.7rem;margin-top:2px;">Ambos marcan</div></div>
+                <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:10px;text-align:center;"><div style="color:white;font-weight:700;font-size:1rem;">BTTS No</div><div style="color:rgba(255,255,255,0.4);font-size:.7rem;margin-top:2px;">Uno no marca</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px;"><div style="color:white;font-weight:700;font-size:.9rem;margin-bottom:4px;font-family:'Montserrat',sans-serif;">Over/Under y BTTS</div><div style="color:rgba(255,255,255,0.4);font-size:.8rem;">Entiende las líneas de goles y cuándo aplica cada mercado.</div></div>
+        </div>
+
+        <!-- Card 3: Corners -->
+        <div style="min-width:calc(33.33% - 11px);background:#1C1C1C;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);flex-shrink:0;">
+          <div style="background:linear-gradient(135deg,#1e1200,#2e1e00);height:180px;display:flex;align-items:center;justify-content:center;padding:20px;">
+            <div style="width:100%;">
+              <div style="color:#F1C40F;font-size:.7rem;font-weight:700;letter-spacing:2px;margin-bottom:12px;font-family:'Montserrat',sans-serif;">TIROS DE ESQUINA</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:rgba(255,255,255,0.5);font-size:.8rem;">Total corners</span><div style="display:flex;gap:6px;"><span style="background:rgba(241,196,15,0.15);color:#F1C40F;padding:3px 8px;border-radius:3px;font-size:.75rem;font-weight:700;">Over 9.5</span><span style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);padding:3px 8px;border-radius:3px;font-size:.75rem;">Under 9.5</span></div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:rgba(255,255,255,0.5);font-size:.8rem;">Carreras</span><div style="display:flex;gap:4px;"><span style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);padding:3px 7px;border-radius:3px;font-size:.72rem;">3</span><span style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);padding:3px 7px;border-radius:3px;font-size:.72rem;">5</span><span style="background:rgba(241,196,15,0.15);color:#F1C40F;padding:3px 7px;border-radius:3px;font-size:.72rem;font-weight:700;">7</span><span style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);padding:3px 7px;border-radius:3px;font-size:.72rem;">9</span><span style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);padding:3px 7px;border-radius:3px;font-size:.72rem;">11</span></div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:rgba(255,255,255,0.5);font-size:.8rem;">Par/Impar</span><div style="display:flex;gap:6px;"><span style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);padding:3px 8px;border-radius:3px;font-size:.75rem;">Par</span><span style="background:rgba(241,196,15,0.15);color:#F1C40F;padding:3px 8px;border-radius:3px;font-size:.75rem;font-weight:700;">Impar</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px;"><div style="color:white;font-weight:700;font-size:.9rem;margin-bottom:4px;font-family:'Montserrat',sans-serif;">Mercados de Corners</div><div style="color:rgba(255,255,255,0.4);font-size:.8rem;">Domina todos los mercados de tiros de esquina disponibles.</div></div>
+        </div>
+
+        <!-- Card 4: Cuotas Americanas -->
+        <div style="min-width:calc(33.33% - 11px);background:#1C1C1C;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);flex-shrink:0;">
+          <div style="background:linear-gradient(135deg,#1e001a,#2e0028);height:180px;display:flex;align-items:center;justify-content:center;padding:20px;">
+            <div style="width:100%;">
+              <div style="color:#cc66cc;font-size:.7rem;font-weight:700;letter-spacing:2px;margin-bottom:12px;font-family:'Montserrat',sans-serif;">CUOTAS AMERICANAS</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;"><div style="width:60px;background:rgba(204,0,0,0.2);border:1px solid rgba(204,0,0,0.4);border-radius:4px;padding:6px;text-align:center;font-weight:700;color:#ff6666;">-700</div><div style="flex:1;height:4px;background:linear-gradient(90deg,#CC0000,rgba(204,0,0,0.1));border-radius:2px;"></div><span style="color:rgba(255,255,255,0.4);font-size:.75rem;">Gran Favorito</span></div>
+                <div style="display:flex;align-items:center;gap:10px;"><div style="width:60px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:4px;padding:6px;text-align:center;font-weight:700;color:white;">-105</div><div style="flex:1;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;"></div><span style="color:rgba(255,255,255,0.4);font-size:.75rem;">Equilibrio</span></div>
+                <div style="display:flex;align-items:center;gap:10px;"><div style="width:60px;background:rgba(92,184,92,0.15);border:1px solid rgba(92,184,92,0.3);border-radius:4px;padding:6px;text-align:center;font-weight:700;color:#5cb85c;">+400</div><div style="flex:1;height:4px;background:linear-gradient(90deg,rgba(92,184,92,0.4),rgba(92,184,92,0.05));border-radius:2px;"></div><span style="color:rgba(255,255,255,0.4);font-size:.75rem;">Underdog</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px;"><div style="color:white;font-weight:700;font-size:.9rem;margin-bottom:4px;font-family:'Montserrat',sans-serif;">Lectura de Cuotas Americanas</div><div style="color:rgba(255,255,255,0.4);font-size:.8rem;">Entiende qué significan los números negativos y positivos.</div></div>
+        </div>
+
+        <!-- Card 5: Marcadores -->
+        <div style="min-width:calc(33.33% - 11px);background:#1C1C1C;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);flex-shrink:0;">
+          <div style="background:linear-gradient(135deg,#001e2e,#00162e);height:180px;display:flex;align-items:center;justify-content:center;padding:20px;">
+            <div style="width:100%;">
+              <div style="color:#4db8ff;font-size:.7rem;font-weight:700;letter-spacing:2px;margin-bottom:12px;font-family:'Montserrat',sans-serif;">MARCADOR EXACTO</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                <div style="background:rgba(77,184,255,0.1);border:1px solid rgba(77,184,255,0.2);border-radius:5px;padding:8px;text-align:center;"><div style="color:#4db8ff;font-weight:700;">1-0</div><div style="color:rgba(255,255,255,0.3);font-size:.65rem;">Más común</div></div>
+                <div style="background:rgba(255,255,255,0.05);border-radius:5px;padding:8px;text-align:center;"><div style="color:white;font-weight:700;">2-1</div><div style="color:rgba(255,255,255,0.3);font-size:.65rem;">Frecuente</div></div>
+                <div style="background:rgba(255,255,255,0.05);border-radius:5px;padding:8px;text-align:center;"><div style="color:white;font-weight:700;">2-0</div><div style="color:rgba(255,255,255,0.3);font-size:.65rem;">Frecuente</div></div>
+                <div style="background:rgba(255,255,255,0.05);border-radius:5px;padding:8px;text-align:center;"><div style="color:white;font-weight:700;">1-1</div><div style="color:rgba(255,255,255,0.3);font-size:.65rem;">Empate</div></div>
+                <div style="background:rgba(255,255,255,0.05);border-radius:5px;padding:8px;text-align:center;"><div style="color:white;font-weight:700;">3-1</div><div style="color:rgba(255,255,255,0.3);font-size:.65rem;">XL</div></div>
+                <div style="background:rgba(255,255,255,0.05);border-radius:5px;padding:8px;text-align:center;"><div style="color:white;font-weight:700;">0-0</div><div style="color:rgba(255,255,255,0.3);font-size:.65rem;">Sin goles</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px;"><div style="color:white;font-weight:700;font-size:.9rem;margin-bottom:4px;font-family:'Montserrat',sans-serif;">Mercados de Marcador Exacto</div><div style="color:rgba(255,255,255,0.4);font-size:.8rem;">Conoce los resultados más comunes y cómo analizarlos.</div></div>
+        </div>
+
+      </div>
+      <button onclick="slideGallery(-1)" style="position:absolute;left:10px;top:45%;transform:translateY(-50%);background:rgba(204,0,0,0.9);color:white;border:none;width:40px;height:40px;border-radius:50%;font-size:1.4rem;cursor:pointer;z-index:10;line-height:1;">‹</button>
+      <button onclick="slideGallery(1)" style="position:absolute;right:10px;top:45%;transform:translateY(-50%);background:rgba(204,0,0,0.9);color:white;border:none;width:40px;height:40px;border-radius:50%;font-size:1.4rem;cursor:pointer;z-index:10;line-height:1;">›</button>
+    </div>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:20px;" id="gallery-dots">
+      <div onclick="goToSlide(0)" style="width:8px;height:8px;border-radius:50%;background:var(--red);cursor:pointer;transition:all .3s;" class="gdot"></div>
+      <div onclick="goToSlide(1)" style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all .3s;" class="gdot"></div>
+      <div onclick="goToSlide(2)" style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all .3s;" class="gdot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="forwho">
+  <div class="container">
+    <div class="section-label reveal">Para Quién Es</div>
+    <h2 class="section-title reveal">Esta guía es para ti si...</h2>
+    <div class="forwho-grid">
+      <div class="forwho-card yes reveal">
+        <h3>✓ &nbsp;Sí es para ti</h3>
+        <div class="forwho-item"><span class="fi-yes">→</span><p>Eres principiante y quieres entender el análisis deportivo desde cero con lenguaje claro.</p></div>
+        <div class="forwho-item"><span class="fi-yes">→</span><p>Ya tienes experiencia pero hay términos o mercados que nunca terminaste de entender bien.</p></div>
+        <div class="forwho-item"><span class="fi-yes">→</span><p>Quieres una referencia rápida para consultar mientras analizas un partido en tiempo real.</p></div>
+        <div class="forwho-item"><span class="fi-yes">→</span><p>Sigues el fútbol con seriedad y quieres elevar la calidad de tu conocimiento.</p></div>
+      </div>
+      <div class="forwho-card no reveal">
+        <h3>✗ &nbsp;No es para ti</h3>
+        <div class="forwho-item"><span class="fi-no">→</span><p>Buscas sistemas para ganar dinero de forma garantizada. Esta guía es 100% educativa.</p></div>
+        <div class="forwho-item"><span class="fi-no">→</span><p>Ya eres un analista avanzado con dominio completo de todos los mercados deportivos.</p></div>
+        <div class="forwho-item"><span class="fi-no">→</span><p>No tienes interés real en aprender el análisis deportivo a nivel técnico y conceptual.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-label reveal">Testimonios</div>
+    <h2 class="section-title reveal">Lo que dicen quienes ya la tienen</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Por fin entiendo qué significa el Hándicap Asiático. La guía explica cada línea con ejemplos muy claros. La tengo abierta cada vez que analizo un partido.</p>
+        <div class="testi-author"><div class="testi-avatar">CR</div><div><div class="testi-name">Carlos R.</div><div class="testi-location">Ciudad de México, MX</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Llevaba meses buscando una explicación clara de los mercados de corners. Esta guía los cubre todos. El módulo de Tiros de Esquina es excelente.</p>
+        <div class="testi-author"><div class="testi-avatar">MG</div><div><div class="testi-name">Miguel G.</div><div class="testi-location">Guadalajara, MX</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Vale mucho más de lo que cuesta. La sección de Hándicap con los escenarios de cada línea es lo más completo que he encontrado en español.</p>
+        <div class="testi-author"><div class="testi-avatar">AL</div><div><div class="testi-name">Andrés L.</div><div class="testi-location">Monterrey, MX</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee-section">
+  <div class="container">
+    <div class="section-label reveal">Sin Riesgo</div>
+    <h2 class="section-title reveal">Tu inversión está protegida</h2>
+    <div class="guarantee-box reveal">
+      <div class="guarantee-seal">
+        <div class="seal-icon">🛡</div>
+        <div class="seal-days">7</div>
+        <div class="seal-text">Días de Garantía</div>
+      </div>
+      <div class="guarantee-content">
+        <h3>Garantía de Satisfacción Total</h3>
+        <p>Si después de descargar y revisar la guía sientes que no cumple tus expectativas, tienes <strong>7 días completos</strong> para solicitar un reembolso total. Sin preguntas, sin complicaciones. Puedes solicitar el reembolso directamente desde la plataforma Hotmart.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / PRICE -->
+<section class="cta-section" id="comprar">
+  <div class="container">
+    <div class="section-label">Oferta de Lanzamiento</div>
+    <h2 class="section-title reveal">Empieza a analizar<br>con conocimiento real.</h2>
+    <div class="price-box reveal">
+      <div class="price-original">Valor regular: $27 USD</div>
+      <div class="price-main"><sup>$</sup>12 <span style="font-size:1.5rem;color:var(--mid)">USD</span></div>
+      <div class="price-note">Pago único · PDF Descargable · Acceso inmediato</div>
+      <div class="price-countdown">
+        <p>⏱ Oferta expira en:</p>
+        <div class="price-timer">
+          <div><div class="ptb" id="box-h">00</div><div class="ptl">HRS</div></div>
+          <span class="pts">:</span>
+          <div><div class="ptb" id="box-m">00</div><div class="ptl">MIN</div></div>
+          <span class="pts">:</span>
+          <div><div class="ptb" id="box-s">00</div><div class="ptl">SEG</div></div>
+        </div>
+      </div>
+      <a href="#" class="btn-cta">Quiero la Guía Ahora →</a>
+      <div class="buyers-note"><div class="buyers-dot"></div><span>23 personas compraron esta guía hoy</span></div>
+      <div class="payment-icons">
+        <div class="payment-label">Métodos de pago aceptados</div>
+        <div class="pay-badge hotmart">🔥 Hotmart</div>
+        <div class="pay-badge visa">VISA</div>
+        <div class="pay-badge mc">Mastercard</div>
+        <div class="pay-badge pp">PayPal</div>
+        <div class="pay-badge amex">Amex</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-label reveal">Preguntas Frecuentes</div>
+    <h2 class="section-title reveal">Respuestas directas.</h2>
+    <div class="faq-list">
+      <div class="faq-item reveal"><div class="faq-q">¿Necesito experiencia previa para entender la guía?<div class="faq-toggle">+</div></div><div class="faq-a"><p>No. La guía está diseñada para ser entendida tanto por principiantes como por personas con experiencia. El lenguaje es claro y todos los términos se explican desde cero con ejemplos prácticos.</p></div></div>
+      <div class="faq-item reveal"><div class="faq-q">¿En qué formato recibiré la guía?<div class="faq-toggle">+</div></div><div class="faq-a"><p>En formato PDF de alta calidad. Puedes leerla en tu computadora, tablet o smartphone. El acceso es inmediato tras la compra a través de la plataforma Hotmart.</p></div></div>
+      <div class="faq-item reveal"><div class="faq-q">¿Esta guía me enseña a ganar dinero con apuestas?<div class="faq-toggle">+</div></div><div class="faq-a"><p>No. Esta es una guía educativa sobre análisis deportivo. Explica qué significa cada mercado y cómo interpretar estadísticas. No promete ni garantiza resultados económicos de ningún tipo.</p></div></div>
+      <div class="faq-item reveal"><div class="faq-q">¿Cómo funciona la garantía de 7 días?<div class="faq-toggle">+</div></div><div class="faq-a"><p>Tienes 7 días desde la compra para solicitar un reembolso completo directamente en Hotmart si la guía no cumple tus expectativas. El proceso es simple y sin complicaciones.</p></div></div>
+      <div class="faq-item reveal"><div class="faq-q">¿Funciona para otros deportes además del fútbol?<div class="faq-toggle">+</div></div><div class="faq-a"><p>La guía está enfocada en fútbol. Sin embargo, los conceptos de Hándicap, Over/Under y cuotas americanas aplican a otros deportes también.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Este producto es de carácter educativo e informativo. No promueve ni incentiva la participación en actividades de juego de azar. Todo el contenido está orientado al análisis y comprensión de estadísticas deportivas. Los testimonios son representativos de experiencias de usuarios. Los resultados individuales pueden variar.<br><br>© 2025 · Guía de Estadísticas y Análisis Deportivo · Todos los derechos reservados · Distribuido a través de Hotmart</p>
+</footer>
+
+<script>
+// COUNTDOWN — reinicia cada 24 horas
+function getOrSetExpiry(){
+  const key='offer_expiry_v2';
+  let expiry=localStorage.getItem(key);
+  const now=Date.now();
+  if(!expiry||parseInt(expiry)<=now){
+    expiry=now+24*60*60*1000;
+    localStorage.setItem(key,expiry);
+  }
+  return parseInt(expiry);
+}
+function updateTimers(){
+  const remaining=Math.max(0,getOrSetExpiry()-Date.now());
+  const h=Math.floor(remaining/3600000);
+  const m=Math.floor((remaining%3600000)/60000);
+  const s=Math.floor((remaining%60000)/1000);
+  const pad=n=>String(n).padStart(2,'0');
+  ['bar-h','box-h'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pad(h);});
+  ['bar-m','box-m'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pad(m);});
+  ['bar-s','box-s'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pad(s);});
+}
+setInterval(updateTimers,1000);
+updateTimers();
+
+// GALLERY SLIDER
+let currentSlide=0;
+function updateGallery(){
+  const track=document.getElementById("gallery-track");
+  if(!track)return;
+  const cardW=track.children[0].offsetWidth+16;
+  track.style.transform="translateX(-"+(currentSlide*cardW)+"px)";
+  document.querySelectorAll(".gdot").forEach((d,i)=>{
+    d.style.background=i===currentSlide?"#CC0000":"rgba(255,255,255,0.2)";
+    d.style.transform=i===currentSlide?"scale(1.3)":"scale(1)";
+  });
+}
+function slideGallery(dir){
+  currentSlide=Math.max(0,Math.min(2,currentSlide+dir));
+  updateGallery();
+}
+function goToSlide(n){currentSlide=n;updateGallery();}
+window.addEventListener("resize",updateGallery);
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen)item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
